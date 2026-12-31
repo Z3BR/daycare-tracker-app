@@ -1,5 +1,6 @@
 import './styles.css';
 import {
+  isNative,
   loadPersistedData,
   savePersistedData,
   hapticTap,
@@ -1314,6 +1315,93 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (file) handleRestoreFile(file);
   });
 
+  // =====================================================================
+  // PWA Service Worker & Web Install / Android APK Controls
+  // =====================================================================
+  const installModal = document.getElementById('installModal');
+  const installBanner = document.getElementById('installBanner');
+  const openInstallFromBackupBtn = document.getElementById('openInstallFromBackupBtn');
+  const triggerPwaInstallBtn = document.getElementById('triggerPwaInstallBtn');
+  const INSTALL_DISMISSED_KEY = 'daycare_install_banner_dismissed';
+
+  const isStandalonePwa =
+    (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+    (typeof window !== 'undefined' && window.navigator && window.navigator.standalone === true);
+
+  let deferredInstallPrompt = null;
+
+  function initPwaWebFeatures() {
+    if (isNative) return;
+
+    // Register offline Service Worker on web
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    if (isStandalonePwa) return;
+
+    // Show backup modal link & banner (unless user previously dismissed banner)
+    if (openInstallFromBackupBtn) {
+      openInstallFromBackupBtn.classList.remove('hidden');
+    }
+
+    let bannerDismissed = false;
+    try {
+      bannerDismissed = window.localStorage.getItem(INSTALL_DISMISSED_KEY) === '1';
+    } catch (_) {}
+
+    if (installBanner && !bannerDismissed) {
+      installBanner.classList.remove('hidden');
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (triggerPwaInstallBtn) {
+        triggerPwaInstallBtn.classList.remove('hidden');
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      if (installBanner) installBanner.classList.add('hidden');
+      if (triggerPwaInstallBtn) triggerPwaInstallBtn.classList.add('hidden');
+      if (openInstallFromBackupBtn) openInstallFromBackupBtn.classList.add('hidden');
+      hideModal(installModal);
+      showToast('App installed on device');
+    });
+  }
+
+  document.getElementById('openInstallBannerBtn')?.addEventListener('click', () => {
+    showModal(installModal);
+  });
+
+  document.getElementById('dismissInstallBannerBtn')?.addEventListener('click', () => {
+    if (installBanner) installBanner.classList.add('hidden');
+    try {
+      window.localStorage.setItem(INSTALL_DISMISSED_KEY, '1');
+    } catch (_) {}
+  });
+
+  openInstallFromBackupBtn?.addEventListener('click', () => {
+    hideModal(backupModal);
+    showModal(installModal);
+  });
+
+  document.getElementById('closeInstallModalBtn')?.addEventListener('click', () => hideModal(installModal));
+  document.getElementById('doneInstallBtn')?.addEventListener('click', () => hideModal(installModal));
+
+  triggerPwaInstallBtn?.addEventListener('click', async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    const choice = await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    triggerPwaInstallBtn.classList.add('hidden');
+    if (choice && choice.outcome === 'accepted') {
+      hideModal(installModal);
+    }
+  });
+
   // Native Android Hardware Back Button Handling
   registerNativeBackButton(() => {
     const openDialog = document.querySelector('dialog[open]');
@@ -1333,5 +1421,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   buildSwatchButtons('swatches2Container', SWATCH_PALETTE_2, color2Picker);
   await loadState();
   renderAll();
+  initPwaWebFeatures();
   await hideNativeSplash();
 });

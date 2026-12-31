@@ -12,8 +12,9 @@
     "cap:sync:android": "npm run build && npx cap sync android",
     "cap:sync:ios": "npm run build && npx cap sync ios",
     "assets:generate": "npx capacitor-assets generate",
-    "android:apk": "npm run cap:sync:android && cd android && ./gradlew assembleDebug",
-    "android:aab": "npm run cap:sync:android && cd android && ./gradlew bundleRelease",
+    "android:apk": "npm run cap:sync:android && ./android/gradlew -p android assembleDebug",
+    "android:aab": "npm run cap:sync:android && ./android/gradlew -p android bundleRelease",
+    "pwa:release": "npm run cap:sync && ./android/gradlew -p android assembleDebug && node scripts/build-pwa-release.mjs",
     "android:open": "npx cap open android",
     "ios:open": "npx cap open ios"
   },

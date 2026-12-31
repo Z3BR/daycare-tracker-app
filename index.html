@@ -4,9 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Daycare Tracker" />
+  <meta name="apple-mobile-web-app-title" content="Daycare" />
   <meta id="themeColorMeta" name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <title>Daycare Tracker</title>
 </head>
 <body>
@@ -128,6 +132,21 @@
   <!-- VIEW 1: Monthly Calendar View                                         -->
   <!-- ===================================================================== -->
   <main id="calendarView" class="container main-content">
+
+    <!-- Web-only Install App & Android APK Banner (auto-hidden when installed or native) -->
+    <div id="installBanner" class="install-banner hidden" role="region" aria-label="Install Daycare Tracker App">
+      <div class="install-banner-left">
+        <img src="./icons/icon-192.png" alt="" class="install-banner-icon" width="32" height="32" />
+        <div style="min-width:0;">
+          <div class="install-banner-title">Install Daycare Tracker</div>
+          <div class="install-banner-sub">iPhone, iPad &amp; Android APK • 100% Offline</div>
+        </div>
+      </div>
+      <div class="install-banner-actions">
+        <button id="openInstallBannerBtn" type="button" class="install-cta-btn">Get App</button>
+        <button id="dismissInstallBannerBtn" type="button" class="install-dismiss-btn" aria-label="Dismiss install banner">✕</button>
+      </div>
+    </div>
 
     <!-- Month Navigation -->
     <div class="month-bar">
@@ -531,6 +550,14 @@
           </div>
           <span class="export-action-tag">IMPORT</span>
         </button>
+
+        <button id="openInstallFromBackupBtn" type="button" class="export-action-btn hidden">
+          <div>
+            <div class="export-action-title">Install App &amp; Android APK</div>
+            <div class="export-action-sub">Add to iPhone/Android Home Screen or download .apk</div>
+          </div>
+          <span class="export-action-tag emerald">APP</span>
+        </button>
       </div>
 
       <input id="restoreFileInput" type="file" accept=".json,application/json" class="hidden" />
@@ -542,6 +569,79 @@
       <div class="modal-actions">
         <div class="modal-actions-right">
           <button id="doneBackupBtn" type="button" class="btn-primary" autofocus>Done</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 6: Install App (iOS/Android PWA) & Direct Android APK Download  -->
+  <!-- ===================================================================== -->
+  <dialog id="installModal" class="app-dialog" closedby="any" aria-labelledby="installModalHeading">
+    <div class="modal-card-body">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">Install Offline App</span>
+          <h1 id="installModalHeading" class="modal-title">Get Daycare Tracker</h1>
+        </div>
+        <button id="closeInstallModalBtn" type="button" class="modal-close" aria-label="Close Install Modal">✕</button>
+      </div>
+
+      <p class="modal-desc">
+        Install Daycare Tracker directly on your phone for instant full-screen, 100% offline access—no app store account required.
+      </p>
+
+      <!-- Direct 1-Tap Browser Install Prompt (Chrome / Edge / Android when supported) -->
+      <button id="triggerPwaInstallBtn" type="button" class="export-action-btn hidden" style="margin-bottom:10px;border-color:var(--accent-indigo);">
+        <div>
+          <div class="export-action-title">Install App Now (1-Tap)</div>
+          <div class="export-action-sub">Adds icon to your Home Screen &amp; works offline</div>
+        </div>
+        <span class="export-action-tag">INSTALL</span>
+      </button>
+
+      <!-- Direct Android APK Download -->
+      <a
+        id="apkDownloadLink"
+        class="apk-download-link"
+        href="./downloads/Daycare-Tracker-v1.0.0.apk"
+        download="Daycare-Tracker-v1.0.0.apk"
+      >
+        <div>
+          <div class="export-action-title">Download Android App (.apk)</div>
+          <div class="export-action-sub">Native Android package • v1.0.0 • Direct install</div>
+        </div>
+        <span class="export-action-tag emerald">APK</span>
+      </a>
+
+      <!-- iPhone / iPad Safari Steps -->
+      <div class="install-step-card">
+        <div class="install-step-title">
+          <span>iPhone &amp; iPad (Safari)</span>
+          <span class="export-action-tag">iOS</span>
+        </div>
+        <ol class="install-steps-list">
+          <li>Open this page in <strong>Safari</strong>.</li>
+          <li>Tap the <strong>Share</strong> icon (square with upward arrow).</li>
+          <li>Scroll down and tap <strong>Add to Home Screen</strong> → <strong>Add</strong>.</li>
+        </ol>
+      </div>
+
+      <!-- Android Browser Fallback Steps -->
+      <div class="install-step-card" style="margin-bottom:12px;">
+        <div class="install-step-title">
+          <span>Android (Chrome / Direct APK)</span>
+          <span class="export-action-tag emerald">ANDROID</span>
+        </div>
+        <ol class="install-steps-list">
+          <li><strong>Fastest:</strong> Tap <strong>Download Android App (.apk)</strong> above and open the downloaded file (allow "Install unknown apps" if prompted).</li>
+          <li><strong>Or via Chrome:</strong> Tap <strong>⋮ Menu</strong> → <strong>Add to Home screen</strong> → <strong>Install</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="modal-actions">
+        <div class="modal-actions-right">
+          <button id="doneInstallBtn" type="button" class="btn-primary" autofocus>Done</button>
         </div>
       </div>
     </div>
