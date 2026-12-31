@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daycare-tracker-pwa-v1';
+const CACHE_NAME = 'daycare-tracker-pwa-v2';
 
 const APP_SHELL = [
   './',
@@ -8,14 +8,14 @@ const APP_SHELL = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
-  './assets/index-BenogzyI.css',
-  './assets/index-CacZ8gN2.js',
-  './assets/web-3byTj4Qs.js',
-  './assets/web-ARqOmmHi.js',
-  './assets/web-BCcvKXFZ.js',
-  './assets/web-BGuSGhdN.js',
-  './assets/web-Ddn6ge1P.js',
-  './assets/web-DsqeOaxx.js'
+  './assets/index-BXQucOhz.css',
+  './assets/index-DMAgh9jH.js',
+  './assets/web-1KwfJW-5.js',
+  './assets/web-9RksvxUM.js',
+  './assets/web-BL1q82MW.js',
+  './assets/web-BW1de2Yi.js',
+  './assets/web-B_jaFKRI.js',
+  './assets/web-Dft_qxlh.js'
 ];
 
 self.addEventListener('install', (event) => {

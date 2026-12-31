@@ -15,6 +15,7 @@ import {
 
 document.addEventListener('DOMContentLoaded', async () => {
   const STORAGE_KEY = 'daycare_tracker_v1';
+  const SUPPORT_URL = 'https://ko-fi.com/zzninety7';
   const DEFAULT_PERIOD_LENGTH = 14;
   const MIN_PERIOD_LENGTH = 1;
   const MAX_PERIOD_LENGTH = 31;
@@ -1414,6 +1415,12 @@ document.addEventListener('DOMContentLoaded', async () => {
       return true;
     }
     return false;
+  });
+
+  // Sync all Support / Tip links to central SUPPORT_URL
+  document.querySelectorAll('[data-support-link]').forEach(link => {
+    link.setAttribute('href', SUPPORT_URL);
+    link.addEventListener('click', () => hapticTap());
   });
 
   // Init

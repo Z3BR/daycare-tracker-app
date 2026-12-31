@@ -7,6 +7,7 @@ A 100% offline, privacy-first mobile app for parents and caregivers to track day
 - **Tactile Haptics** (`@capacitor/haptics`): Light tap feedback on calendar squares, medium haptic confirmation on touch-and-hold payment logging, and success/warning haptics on saves and deletes.
 - **CSV & JSON Export / Restore** (`@capacitor/share` + `@capacitor/filesystem`): Export payment invoices or attendance logs as CSV spreadsheets (ideal for Dependent Care FSA / tax records) or share/restore full JSON backups via the native iOS/Android Share Sheet.
 - **Native Polish** (`@capacitor/status-bar`, `@capacitor/splash-screen`, `@capacitor/app`): Theme-synced status bar, dark-slate branded splash screen, adaptive/App Store icons, and Android hardware Back button handling.
+- **Zero-Fee Tip / Support Button (Ko-fi)**: Includes a tasteful Ko-fi support button (`https://ko-fi.com/zzninety7`) on the Calendar and Backup & Export modal — customize the URL in one place via `SUPPORT_URL` in `src/app.js`.
 - **App Store Compliance**: Includes `ios/App/App/PrivacyInfo.xcprivacy` (Apple Privacy Manifest), `ITSAppUsesNonExemptEncryption = false`, and a ready-to-host Privacy Policy at `docs/privacy-policy.html`.
 
 ## Project Structure

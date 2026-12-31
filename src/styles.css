@@ -1352,6 +1352,68 @@ html.dark .form-input[type="date"] {
   transform: scale(0.985);
 }
 
+/* Support / Tip Card (Ko-fi) */
+.support-card {
+  margin-top: 10px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 11px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.support-card-text {
+  min-width: 0;
+}
+
+.support-card-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.support-card-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.support-pay-btn {
+  text-decoration: none;
+  border: none;
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 8px 13px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.08s ease;
+}
+
+.support-pay-btn:active {
+  transform: scale(0.96);
+}
+
+.support-export-link {
+  text-decoration: none;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  background-color: rgba(245, 158, 11, 0.1);
+}
+
+.export-action-tag.amber {
+  background-color: rgba(245, 158, 11, 0.2);
+  color: var(--accent-amber);
+}
+
 /* Toast Feedback Banner */
 .toast-banner {
   position: fixed;

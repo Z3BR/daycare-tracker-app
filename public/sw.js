@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daycare-tracker-pwa-v1';
+const CACHE_NAME = 'daycare-tracker-pwa-v2';
 
 const APP_SHELL = [
   './',
