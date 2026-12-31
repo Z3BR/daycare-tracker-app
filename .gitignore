@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+
+# Android build outputs & signing secrets
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/keystore.properties
+*.jks
+*.keystore
+
+# iOS build outputs & signing secrets
+ios/App/Pods/
+ios/App/build/
+*.p12
+*.mobileprovision
+*.ipa
